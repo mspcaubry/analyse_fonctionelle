@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Où chercher l’information ? Version guide</title>
+<style>
+:root{--bg:#F5F7FA;--card:#fff;--ink:#1B2430;--mut:#3C4756;--line:#CBD3DE;--blue:#1F4FD8;--red:#D61F26;--green:#12805C;--orange:#D9730D;--soft:#E9F0FB;--softr:#FDECEC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131A24;--card:#1C2531;--ink:#EEF2F7;--mut:#B4BFCC;--line:#3A4658;--blue:#7FA2FF;--red:#FF7B80;--green:#4FD1A0;--orange:#FFA24D;--soft:#1E2B45;--softr:#3A2226}}
+:root[data-theme="dark"]{--bg:#131A24;--card:#1C2531;--ink:#EEF2F7;--mut:#B4BFCC;--line:#3A4658;--blue:#7FA2FF;--red:#FF7B80;--green:#4FD1A0;--orange:#FFA24D;--soft:#1E2B45;--softr:#3A2226}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h1{font-size:clamp(20px,3.2vw,30px);margin:0}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.sub{color:var(--mut);margin:4px 0 0;font-size:15px}
+.score{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:800;min-width:210px}
+.bar{height:10px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:20px;font-size:14px;font-weight:700;border:2px solid var(--line);background:var(--card)}
+.wrap{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px;overflow-x:auto}
+svg{display:block;width:100%;min-width:640px;height:auto}
+.bx{fill:var(--card);stroke:var(--blue);stroke-width:2.5}.bx.r{stroke:var(--red)}.bx.k{stroke:var(--ink)}
+.tx{fill:var(--ink);font-size:17px;font-weight:700}.tb{fill:var(--blue);font-size:18px;font-weight:800}.tr{fill:var(--red);font-size:18px;font-weight:800}.ts{fill:var(--mut);font-size:14px}
+.ln{fill:none;stroke:var(--blue);stroke-width:2.5}.lr{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 3}
+.hs{cursor:pointer;outline:none}
+.hs circle{fill:var(--orange);stroke:var(--card);stroke-width:3}
+.hs text{fill:#fff;font-size:22px;font-weight:800;text-anchor:middle;pointer-events:none}
+.hs .pu{fill:none;stroke:var(--orange);stroke-width:3;animation:pu 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hs .pu{animation:none}}
+.hs:focus-visible circle,.hs:hover circle{stroke:var(--ink)}
+.hs.done circle{fill:var(--green)}.hs.done .pu{display:none}
+.sel{stroke:var(--orange)!important;stroke-width:4!important}
+.panel{background:var(--card);border:3px solid var(--orange);border-radius:16px;padding:14px 16px;margin-top:14px}
+.panel.empty{border:3px dashed var(--line);color:var(--mut);text-align:center;font-size:17px}
+.panel h2{margin:0 0 8px;font-size:20px}
+.it{margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.it p{margin:0 0 6px;font-weight:600}
+.btn{font:inherit;font-weight:800;border:2px solid var(--orange);background:var(--orange);color:#111;border-radius:12px;padding:8px 14px;cursor:pointer;min-height:44px}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts .chip{cursor:pointer;font:inherit;font-weight:800;color:var(--ink);min-height:44px}
+.ok{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}.ko{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.fb{font-weight:800;margin-top:8px}
+.win{background:var(--green);color:#fff;border-radius:14px;padding:12px;margin-top:12px;font-weight:800;text-align:center;font-size:18px}
+
+.chip{font:inherit}button.chip{cursor:pointer;color:var(--ink);min-height:40px}button.chip:hover,button.chip:focus-visible{border-color:var(--ink)!important}
+.pl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--card);font-size:16px;line-height:1}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.fh{border-radius:14px;padding:14px 18px;margin-bottom:12px}.fh h2{margin:0;font-size:clamp(20px,3vw,28px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:17px}.card ul{margin:4px 0 12px;padding-left:20px}.card p{margin:4px 0 12px}
+.fg svg{width:100%;height:auto;max-height:340px}.fg .cap{font-weight:800;color:var(--mut);margin-bottom:6px}.fg small{color:var(--mut);display:block;margin-top:8px}
+table.tb{border-collapse:collapse;width:100%;font-size:14px}table.tb th{background:var(--ink);color:var(--card);text-align:left;padding:6px 8px}table.tb td{padding:6px 8px;border-bottom:1px solid var(--line)}
+.sv text{fill:var(--ink);font-size:12px}.sv .f{fill:var(--card)}.sv .g{fill:var(--soft)}.sv *{stroke:var(--ink);stroke-width:1.6}.sv text{stroke:none}
+.hint{color:var(--mut);margin:0 0 8px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div><h1>🔎 Où chercher l’information ?</h1>
+<p class="sub">Clique sur une bulle <b style="color:var(--orange)">?</b> du schéma : la réponse s’affiche en dessous, avec le ou les documents à ouvrir.</p></div>
+</div>
+</div>
+<div id="home">
+<p class="hint">Les documents du dossier technique : clique sur le <b>+</b> pour ouvrir la fiche descriptive complète.</p>
+<div class="key" id="key" aria-label="Les documents du dossier technique"></div>
+<div class="wrap">
+<svg id="sv" viewBox="0 0 1123 700" role="group" aria-label="Chaîne fonctionnelle de la sortie de tige du vérin">
+<defs>
+<marker id="mb" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="var(--blue)"/></marker>
+<marker id="mr" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L12 6L0 12Z" fill="var(--red)"/></marker>
+</defs>
+<path class="ln" d="M380 40H890" marker-end="url(#mb)"/>
+<path class="ln" d="M326 232H352V207H380" marker-end="url(#mb)"/>
+<path class="ln" d="M550 207H720" marker-end="url(#mb)"/>
+<path class="ln" d="M890 207H930V327H950" marker-end="url(#mb)"/>
+<path class="lr" d="M950 417H920V482H792" marker-end="url(#mr)"/>
+<path class="lr" d="M560 452H328" marker-end="url(#mr)"/>
+<path class="lr" d="M880 600H400" marker-end="url(#mr)"/>
+<text class="tb" x="635" y="68" text-anchor="middle">CHAÎNE D’ACTION</text><text class="ts" x="635" y="88" text-anchor="middle">(étape du GRAFCET)</text>
+<text class="tr" x="640" y="632" text-anchor="middle">CHAÎNE D’ACQUISITION</text><text class="ts" x="640" y="652" text-anchor="middle">(transition du GRAFCET)</text>
+<text class="ts" x="262" y="124" font-weight="700">Commande électrique</text>
+<text class="ts" x="340" y="425" font-weight="700">Informations électriques</text>
+<g id="bxs">
+<rect class="bx k" id="b1" x="36" y="162" width="150" height="380" rx="8"/>
+<rect class="bx k" id="b2" x="186" y="162" width="140" height="112" rx="8"/>
+<rect class="bx k" id="b8" x="186" y="382" width="140" height="140" rx="8"/>
+<rect class="bx" id="b3" x="380" y="132" width="170" height="190" rx="8"/>
+<rect class="bx" id="b4" x="560" y="172" width="150" height="130" rx="8" stroke-dasharray="6 4"/>
+<rect class="bx" id="b5" x="720" y="132" width="170" height="190" rx="8"/>
+<rect class="bx" id="b6" x="950" y="252" width="140" height="180" rx="8"/>
+<rect class="bx r" id="b7" x="560" y="392" width="230" height="180" rx="8"/>
+</g>
+<text class="tx" x="111" y="200" text-anchor="middle">A.P.I.</text><text class="ts" x="111" y="224" text-anchor="middle">Automate M221</text><text class="ts" x="111" y="244" text-anchor="middle">(programme)</text>
+<text class="tx" x="256" y="196" text-anchor="middle">Carte sortie</text><text class="tx" x="256" y="240" text-anchor="middle">%Q0.0</text>
+<text class="tx" x="256" y="416" text-anchor="middle">Carte entrées</text><text class="tx" x="256" y="460" text-anchor="middle">%I0.2</text>
+<text class="tx" x="465" y="175" text-anchor="middle">Pré-actionneur</text><text class="ts" x="465" y="215" text-anchor="middle">Distributeur 5/2</text><text class="ts" x="465" y="240" text-anchor="middle">1V1 · bobine 1Y1</text>
+<text class="tx" x="635" y="198" text-anchor="middle">Puissance</text><text class="ts" x="635" y="238" text-anchor="middle">air comprimé</text><text class="ts" x="635" y="262" text-anchor="middle">6 bar (FRL 0Z1)</text>
+<text class="tx" x="805" y="175" text-anchor="middle">Actionneur</text><text class="ts" x="805" y="215" text-anchor="middle">Vérin double effet</text><text class="ts" x="805" y="240" text-anchor="middle">1A1</text>
+<text class="tx" x="1020" y="280" text-anchor="middle">Effecteur</text><text class="ts" x="1020" y="320" text-anchor="middle">Tige + poussoir</text><text class="ts" x="1020" y="344" text-anchor="middle">pousse la pièce</text>
+<text class="tx" x="675" y="426" text-anchor="middle" style="fill:var(--red)">Capteurs</text><text class="ts" x="675" y="466" text-anchor="middle">ILS 1S1 : tige rentrée</text><text class="ts" x="675" y="492" text-anchor="middle">ILS 1S2 : tige sortie</text>
+<g id="hs"></g>
+</svg>
+</div>
+<div class="panel empty" id="pn" aria-live="polite">👆 Clique sur une bulle orange pour voir où chercher l’information.</div>
+</div>
+<div id="fiche" hidden></div>
+</main>
+<script>
+var D={se:["Schéma électrique","⚡","#E8B100"],sp:["Schéma pneumatique","💨","#1F7AE0"],no:["Nomenclature","📋","#7A8797"],nc:["Notice constructeur","📖","#12805C"],gr:["GRAFCET","🧩","#8A4FD8"],es:["Tableau d’affectation E/S","🔌","#D9730D"],da:["Dessin d’ensemble","📐","#C2477A"]};
+var H=[
+{id:"b1",x:186,y:162,n:"L’automate M221",i:[["Que fait le programme, et dans quel ordre ?",["gr"],"Dans le GRAFCET : les étapes, les transitions et les actions (ex. étape 1 : action %Q0.0)."],["Combien d’entrées et de sorties ? Quelle alimentation ?",["nc"],"Dans le guide matériel du M221 : nombre d’E/S, alimentation 24 V DC, type de sorties (relais ou transistor)."]]},
+{id:"b2",x:326,y:162,n:"La carte de sortie %Q0.0",i:[["Quelle sortie commande la bobine 1Y1 ?",["es"],"Dans le tableau d’affectation : %Q0.0 = bobine 1Y1 du distributeur 1V1."],["Comment la sortie est-elle câblée ?",["se"],"Dans le schéma électrique : la sortie %Q0.0 est reliée à la bobine 1Y1, puis au 0 V."]]},
+{id:"b3",x:550,y:132,n:"Le pré-actionneur : distributeur et bobine",i:[["Tension et puissance de la bobine 1Y1 ?",["se","no"],"Schéma électrique : repère 1Y1 et câblage. Nomenclature : tension (24 V DC) et puissance de la bobine."],["Référence exacte pour la commander ?",["no","nc"],"Nomenclature : référence constructeur. Notice : détails de la bobine et du distributeur."],["Où est branché le distributeur 1V1 ? Quels orifices ?",["sp"],"Schéma pneumatique : 1V1 reçoit l’air (orifice 1) et alimente les deux chambres du vérin 1A1 (orifices 2 et 4)."]]},
+{id:"b4",x:710,y:172,n:"La puissance : l’air comprimé",i:[["Quelle pression de service ? Quel groupe FRL 0Z1 ?",["sp"],"Schéma pneumatique : le groupe de conditionnement 0Z1 et la pression de service (6 bar)."],["Débit maximal accepté ?",["nc"],"Notice constructeur : plage de pression et débit admissibles."]]},
+{id:"b5",x:890,y:132,n:"L’actionneur : le vérin 1A1",i:[["Diamètre, course, pression maximale ?",["nc","no"],"Notice constructeur : fiche technique du vérin. Nomenclature : désignation et référence."],["Sur quels orifices est-il branché ?",["sp"],"Schéma pneumatique : repère 1A1, ses deux orifices reliés au distributeur 1V1."]]},
+{id:"b6",x:1090,y:252,n:"L’effecteur : tige et poussoir",i:[["Comment le poussoir est-il fixé ? Quelles pièces ?",["da"],"Dessin d’ensemble : montage du poussoir sur la tige, avec les repères des pièces."],["Quelle référence pour le changer ?",["no"],"Nomenclature : repère, désignation, matière et référence de chaque pièce."]]},
+{id:"b7",x:790,y:392,n:"Les capteurs ILS",i:[["Intensité max, tension, raccordement ?",["nc"],"Notice du capteur : tension, courant maximal, couleur des fils."],["Quel repère : 1S1 ou 1S2 ? Où est-il câblé ?",["se","es"],"Schéma électrique : câblage du contact. Tableau d’affectation : 1S2 (tige sortie) = %I0.2."]]},
+{id:"b8",x:326,y:382,n:"La carte d’entrées %I0.2",i:[["Quelle entrée reçoit l’information de l’ILS 1S2 ?",["es"],"Dans le tableau d’affectation : %I0.2 = ILS 1S2 (tige sortie)."],["Comment le contact est-il raccordé ?",["se"],"Dans le schéma électrique : le contact de l’ILS est raccordé entre l’alimentation et l’entrée %I0.2."]]}
+];
+var INFO={
+se:["Il décrit comment les composants électriques sont reliés entre eux : alimentation, protections, entrées et sorties de l’automate, capteurs, bobines.",["Les repères des composants (S1, 1S2, 1Y1…)","Le câblage des entrées et des sorties de l’automate","L’alimentation (24 V DC, 0 V) et les protections","Les numéros de bornes et de fils"],"Repère le composant par son repère, puis suis le fil de haut en bas : de l’alimentation vers le composant, puis vers l’automate ou le 0 V."],
+sp:["Il montre comment l’air comprimé circule : de la source jusqu’au vérin, en passant par le groupe de conditionnement et le distributeur.",["Le groupe de conditionnement 0Z1 et la pression","Les distributeurs (1V1) avec leurs orifices 1, 2, 3, 4, 5","Les vérins (1A1) et leurs deux orifices","Les repères des composants"],"Pars de la source d’air en bas, monte vers le distributeur, puis suis les deux conduites (2 et 4) jusqu’aux chambres du vérin. Les symboles sont normalisés (ISO 1219)."],
+no:["C’est la liste de toutes les pièces et de tous les composants du système, avec leur repère, leur quantité et leur référence.",["Le repère (1A1, 1V1, 1Y1…)","La désignation et la quantité","La référence constructeur pour commander","Les caractéristiques principales (tension, diamètre…)"],"Cherche le repère trouvé sur un schéma dans la première colonne, puis lis la ligne vers la droite."],
+nc:["C’est le document du fabricant : il décrit en détail un composant précis (vérin, capteur, automate).",["Les caractéristiques techniques (pression, course, tension, courant…)","Les dimensions et les schémas de raccordement","Les conditions d’utilisation et les limites","Les consignes de montage et de sécurité"],"Repère la référence du composant (dans la nomenclature), retrouve sa notice, puis lis le tableau des caractéristiques."],
+gr:["Il décrit le fonctionnement de l’automatisme : dans quel ordre se déroulent les actions et à quelles conditions on passe à la suite.",["Les étapes (rectangles numérotés)","Les actions associées à chaque étape","Les transitions et leurs conditions (capteurs, boutons)","L’étape initiale (double rectangle)"],"Pars de l’étape initiale, lis l’action de l’étape, puis la condition de la transition qui permet de passer à l’étape suivante."],
+es:["Il fait le lien entre le matériel et le programme : à quel repère correspond chaque adresse d’entrée ou de sortie de l’automate.",["L’adresse (%I pour une entrée, %Q pour une sortie)","Le repère du composant raccordé","La désignation de la fonction","Le type de signal (tout ou rien)"],"Cherche l’adresse lue dans le programme ou le repère lu sur le schéma, puis lis la ligne pour trouver l’autre information."],
+da:["C’est le plan de la machine montée : il montre comment les pièces sont assemblées et à quoi elles servent.",["La vue d’ensemble avec les repères des pièces","Les liaisons entre les pièces","Les repères renvoyant à la nomenclature","Les cotes principales"],"Repère la pièce par son numéro dans une bulle, puis retrouve ce numéro dans la nomenclature pour connaître sa désignation et sa référence."]};
+function tbl(h,r){return "<table class=tb><tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(l){return "<tr>"+l.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"}).join("")+"</table>"}
+var EX={
+se:["Extrait de schéma de commande",'<svg class=sv viewBox="0 0 360 250" role="img" aria-label="Schéma électrique : S1 et 1S2 vers les entrées de l’automate, sortie vers la bobine 1Y1"><path d="M10 30H350M10 230H350"/><text x="12" y="22">+24 V</text><text x="12" y="224">0 V</text><path d="M70 30V55M70 77V110M180 30V55M180 77V110M290 144V185M290 215V230"/><rect class="f" x="52" y="55" width="36" height="22"/><rect class="f" x="162" y="55" width="36" height="22"/><text x="70" y="70" text-anchor="middle">S1</text><text x="180" y="70" text-anchor="middle">1S2</text><rect class="g" x="15" y="110" width="330" height="34"/><text x="180" y="132" text-anchor="middle">Automate M221</text><text x="76" y="104">%I0.0</text><text x="186" y="104">%I0.2</text><text x="296" y="162">%Q0.0</text><circle class="f" cx="290" cy="200" r="15"/><text x="290" y="204" text-anchor="middle">1Y1</text></svg>'],
+sp:["Circuit pneumatique du vérin 1A1",'<svg class=sv viewBox="0 0 360 300" role="img" aria-label="Schéma pneumatique : source 0Z1, distributeur 5/2 1V1 et vérin 1A1"><rect class="f" x="40" y="30" width="150" height="34"/><path d="M130 30V64M130 47H260M65 64V160H73V185M165 64V140H96V185"/><text x="85" y="86" text-anchor="middle">1A1</text><rect class="f" x="60" y="185" width="50" height="50"/><rect class="f" x="110" y="185" width="50" height="50"/><path d="M73 193V227M96 193V227M120 193L150 227M120 227L150 193M85 235V235M128 235V258"/><rect class="f" x="34" y="197" width="26" height="26"/><text x="47" y="214" text-anchor="middle" style="font-size:10px">1Y1</text><path d="M160 210H166L170 202L176 218L182 202L186 210"/><text x="68" y="180" style="font-size:10px">4</text><text x="100" y="180" style="font-size:10px">2</text><text x="132" y="254" style="font-size:10px">1</text><rect class="g" x="68" y="262" width="120" height="26"/><text x="128" y="279" text-anchor="middle">0Z1 · air 6 bar</text></svg>'],
+no:["Extrait de nomenclature",tbl(["Repère","Désignation","Qté","Caractéristiques"],[["1A1","Vérin double effet","1","Ø32, course 100"],["1V1","Distributeur 5/2 monostable","1","24 V DC"],["1Y1","Bobine","1","24 V DC, 3 W"],["1S1, 1S2","Détecteur ILS","2","24 V DC, 100 mA"],["0Z1","Groupe FRL","1","6 bar"],["AP","Automate M221","1","24 V DC"]])],
+nc:["Extrait de fiche technique : vérin double effet",tbl(["Caractéristique","Valeur"],[["Fluide","Air filtré, lubrifié ou non"],["Pression de service","1 à 10 bar"],["Diamètre du piston","32 mm"],["Course","100 mm"],["Température","−10 à +60 °C"],["Détection","Piston magnétique (ILS)"]])],
+gr:["GRAFCET de la sortie de tige",'<svg class=sv viewBox="0 0 300 260" role="img" aria-label="GRAFCET : étape 0, transition S1 et 1S1, étape 1 avec action 1Y1, transition 1S2, étape 2, transition 1S1"><rect class="f" x="105" y="5" width="50" height="38"/><rect class="f" x="110" y="10" width="40" height="28"/><text x="130" y="29" text-anchor="middle">0</text><path d="M130 43V85M122 64H138M150 99H170M130 113V155M122 134H138M130 183V225M122 204H138"/><rect class="f" x="110" y="85" width="40" height="28"/><text x="130" y="104" text-anchor="middle">1</text><rect class="f" x="170" y="88" width="110" height="22"/><text x="225" y="103" text-anchor="middle">1Y1 · H1</text><rect class="f" x="110" y="155" width="40" height="28"/><text x="130" y="174" text-anchor="middle">2</text><text x="146" y="68">S1 · 1S1</text><text x="146" y="138">1S2</text><text x="146" y="208">1S1</text><text x="146" y="244">retour à l’étape 0</text></svg>'],
+es:["Tableau d’affectation des entrées et sorties",tbl(["Adresse","Repère","Désignation","Type"],[["%I0.0","S1","Bouton départ cycle","Entrée TOR"],["%I0.1","1S1","ILS : tige rentrée","Entrée TOR"],["%I0.2","1S2","ILS : tige sortie","Entrée TOR"],["%Q0.0","1Y1","Bobine du distributeur","Sortie TOR"],["%Q0.1","H1","Voyant cycle en cours","Sortie TOR"]])],
+da:["Dessin d’ensemble (schéma simplifié)",'<svg class=sv viewBox="0 0 360 150" role="img" aria-label="Vérin avec tige, poussoir et pièce, repérés 1, 2 et 3"><rect class="g" x="20" y="60" width="160" height="44"/><rect class="f" x="180" y="76" width="90" height="8"/><rect x="270" y="58" width="12" height="40" style="fill:#D9730D"/><rect x="295" y="64" width="28" height="28" style="fill:#F2C94C"/><path d="M100 35V60M225 35V76M276 35V58"/><circle class="f" cx="100" cy="25" r="10"/><circle class="f" cx="225" cy="25" r="10"/><circle class="f" cx="276" cy="25" r="10"/><text x="100" y="29" text-anchor="middle">1</text><text x="225" y="29" text-anchor="middle">2</text><text x="276" y="29" text-anchor="middle">3</text></svg>'+tbl(["N°","Désignation"],[["1","Corps du vérin 1A1"],["2","Tige du vérin"],["3","Poussoir"]])]};
+var cur=null,nav=false,ns="http://www.w3.org/2000/svg";
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function lum(h){h=h.slice(1);return .299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4,6),16)}
+function go(k){nav=true;location.hash="doc-"+k}
+function chip(k){var b=el("button","chip");b.type="button";b.style.borderColor=D[k][2];b.appendChild(document.createTextNode(D[k][1]+" "+D[k][0]+" "));var p=el("b","pl","+");b.appendChild(p);b.setAttribute("aria-label","Ouvrir la fiche : "+D[k][0]);b.onclick=function(){go(k)};return b}
+var key=$("key");for(var k in D)key.appendChild(chip(k));
+function mk(h,idx){var g=document.createElementNS(ns,"g");g.setAttribute("class","hs");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Bulle "+(idx+1)+" : "+h.n);
+var p=document.createElementNS(ns,"circle");p.setAttribute("class","pu");p.setAttribute("cx",h.x);p.setAttribute("cy",h.y);p.setAttribute("r",18);
+var c=document.createElementNS(ns,"circle");c.setAttribute("cx",h.x);c.setAttribute("cy",h.y);c.setAttribute("r",18);
+var t=document.createElementNS(ns,"text");t.setAttribute("x",h.x);t.setAttribute("y",h.y+8);t.textContent="?";
+g.appendChild(p);g.appendChild(c);g.appendChild(t);
+g.addEventListener("click",function(){show(h)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(h)}});return g}
+function show(h){cur=h;H.forEach(function(x){$(x.id).classList.toggle("sel",x.id===h.id)});var pn=$("pn");pn.className="panel";pn.innerHTML="";
+pn.appendChild(el("h2",null,"🔎 "+h.n));
+h.i.forEach(function(r){var d=el("div","it");d.appendChild(el("p",null,"❓ "+r[0]));var f=el("div","opts");r[1].forEach(function(k){f.appendChild(chip(k))});d.appendChild(f);d.appendChild(el("p",null,"✅ "+r[2])).style.margin="8px 0 0";pn.appendChild(d)});
+pn.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function home(reset){$("fiche").hidden=true;$("home").hidden=false;if(reset){cur=null;H.forEach(function(x){$(x.id).classList.remove("sel")});var p=$("pn");p.className="panel empty";p.textContent="👆 Clique sur une bulle orange pour voir où chercher l’information."}window.scrollTo(0,0)}
+function back(){if(nav&&history.length>1){history.back()}else{nav=false;if(location.hash)location.hash="";else home(false)}}
+function acc(){nav=false;home(true);if(location.hash)history.replaceState(null,"",location.pathname+location.search)}
+function bar(){var n=el("div","nav"),a=el("button","btn o","← Retour"),b=el("button","btn","🏠 Accueil");a.type=b.type="button";a.onclick=back;b.onclick=acc;n.appendChild(a);n.appendChild(b);return n}
+function doc(k){var f=$("fiche");$("home").hidden=true;f.hidden=false;f.innerHTML="";f.appendChild(bar());
+var hd=el("div","fh");hd.style.background=D[k][2];hd.style.color=lum(D[k][2])>150?"#1B2430":"#fff";var h2=el("h2",null,D[k][1]+" "+D[k][0]);h2.tabIndex=-1;hd.appendChild(h2);f.appendChild(hd);
+var cols=el("div","cols"),c1=el("div","card"),i=INFO[k];
+c1.appendChild(el("h3",null,"À quoi sert ce document ?"));c1.appendChild(el("p",null,i[0]));
+c1.appendChild(el("h3",null,"Ce qu’on y trouve"));var ul=el("ul");i[1].forEach(function(x){ul.appendChild(el("li",null,x))});c1.appendChild(ul);
+c1.appendChild(el("h3",null,"Comment le lire ?"));c1.appendChild(el("p",null,i[2]));
+c1.appendChild(el("h3",null,"Utile pour les bulles"));var ub=el("ul");H.forEach(function(h,n){if(h.i.some(function(r){return r[1].indexOf(k)>=0}))ub.appendChild(el("li",null,"Bulle "+(n+1)+" : "+h.n))});c1.appendChild(ub);
+var c2=el("div","card fg");c2.appendChild(el("div","cap","Exemple : "+EX[k][0]));var w=el("div");w.innerHTML=EX[k][1];c2.appendChild(w);c2.appendChild(el("small",null,"Valeurs d’exemple : à remplacer par celles du document de ton système."));
+cols.appendChild(c1);cols.appendChild(c2);f.appendChild(cols);
+f.appendChild(el("h3",null,"Autres documents")).style.margin="16px 0 8px";var o=el("div","key");for(var q in D)if(q!==k)o.appendChild(chip(q));f.appendChild(o);f.appendChild(bar());
+window.scrollTo(0,0);h2.focus()}
+function route(){var m=location.hash.match(/^#doc-([a-z]{2})$/);if(m&&D[m[1]])doc(m[1]);else home(false)}
+addEventListener("hashchange",route);
+H.forEach(function(h,i){$("hs").appendChild(mk(h,i))});route();
+</script>
+</body>
+</html>
